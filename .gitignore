@@ -1,0 +1,64 @@
+
+# ==============================
+# ENVIRONNEMENT VIRTUEL
+# ==============================
+venv/
+env/
+.venv/
+.en/
+
+# ==============================
+# FICHIERS PYTHON
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==============================
+# DJANGO
+# ==============================
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+
+# ==============================
+# FICHIERS DE CONFIGURATION
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# IDE ET EDITEURS
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# SYSTEME WINDOWS
+# ==============================
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==============================
+# SYSTEME MAC
+# ==============================
+.DS_Store
+
+# ==============================
+# TESTS ET COUVERTURE
+# ==============================
+.coverage
+htmlcov/
+.pytest_cache/
+
+# ==============================
+# FICHIERS TEMPORAIRES
+# ==============================
+*.tmp
+*.bak
+*.swp
+*.swo

@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Gestion de clinique</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fa;
+            color: #333;
+        }
+
+        header {
+            background: #123b63;
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 23px;
+        }
+
+        header p {
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        .deconnexion button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .deconnexion button:hover {
+            background: #b52a37;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .bienvenue {
+            margin-bottom: 30px;
+        }
+
+        .bienvenue h2 {
+            color: #123b63;
+            margin-bottom: 10px;
+        }
+
+        .bienvenue p {
+            color: #666;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .carte {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid #1685c5;
+        }
+
+        .carte h3 {
+            color: #123b63;
+            margin-bottom: 18px;
+        }
+
+        .carte ul {
+            list-style: none;
+        }
+
+        .carte li {
+            margin-bottom: 13px;
+        }
+
+        .carte a {
+            color: #2878ad;
+            text-decoration: none;
+        }
+
+        .carte a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>GESTION DE CLINIQUE</h1>
+            <p>Plateforme de gestion administrative et médicale</p>
+        </div>
+
+        <form class="deconnexion" method="POST" action="{% url 'deconnexion' %}">
+            {% csrf_token %}
+            <button type="submit">Déconnexion</button>
+        </form>
+    </header>
+
+    <main class="container">
+
+        <section class="bienvenue">
+            <h2>Bienvenue {{ request.user.username }}</h2>
+            <p>Accédez aux différentes fonctionnalités de votre application.</p>
+        </section>
+
+        <section class="menu">
+
+            <div class="carte">
+                <h3>Gestion des patients</h3>
+                <ul>
+                    <li><a href="#">Enregistrer un patient</a></li>
+                    <li><a href="#">Liste des patients</a></li>
+                    <li><a href="#">Modifier un dossier</a></li>
+                    <li><a href="#">Rechercher un patient</a></li>
+                </ul>
+            </div>
+
+            <div class="carte">
+                <h3>Consultations</h3>
+                <ul>
+                    <li><a href="#">Nouvelle consultation</a></li>
+                    <li><a href="#">Liste des consultations</a></li>
+                    <li><a href="#">Historique des consultations</a></li>
+                </ul>
+            </div>
+
+            <div class="carte">
+                <h3>Facturation et paiements</h3>
+                <ul>
+                    <li><a href="#">Établir une facture</a></li>
+                    <li><a href="#">Liste des factures</a></li>
+                    <li><a href="#">Enregistrer un paiement</a></li>
+                    <li><a href="#">Suivi des impayés</a></li>
+                </ul>
+            </div>
+
+            <div class="carte">
+                <h3>Ordonnances</h3>
+                <ul>
+                    <li><a href="#">Nouvelle ordonnance</a></li>
+                    <li><a href="#">Liste des ordonnances</a></li>
+                </ul>
+            </div>
+
+            <div class="carte">
+                <h3>Suivi des patients</h3>
+                <ul>
+                    <li><a href="#">Suivi médical</a></li>
+                    <li><a href="#">Historique du patient</a></li>
+                    <li><a href="#">État du patient</a></li>
+                </ul>
+            </div>
+
+            <div class="carte">
+                <h3>Rendez-vous</h3>
+                <ul>
+                    <li><a href="#">Programmer un rendez-vous</a></li>
+                    <li><a href="#">Liste des rendez-vous</a></li>
+                    <li><a href="#">Rendez-vous du jour</a></li>
+                </ul>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Application de gestion de clinique - Tous droits réservés</p>
+    </footer>
+
+</body>
+</html>
